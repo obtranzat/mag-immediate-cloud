@@ -14,7 +14,12 @@ from mayim_agent.immediate_visit_journal import ImmediateVisitJournal
 
 WALLET = "0xff379dcb34d6a8c1175e4d5bcd47148b38a0414d"
 USDC = "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
-TARGETS = ("https://endpoint.x402jp.com/api/stats", "https://endpoint.x402jp.com/api/openapi.json")
+TARGETS = (
+    "https://endpoint.x402jp.com/api/stats",
+    "https://endpoint.x402jp.com/api/openapi.json",
+    "https://agent402.tools/api/pricing",
+    "https://endpoint.x402jp.com/",
+)
 LEDGER = Path("mag-immediate-reservations.json")
 
 
