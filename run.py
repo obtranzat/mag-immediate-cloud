@@ -20,6 +20,7 @@ TARGETS = (
     "https://agent402.tools/api/pricing",
     "https://endpoint.x402jp.com/",
     "https://agent402.tools/",
+    "https://payapi.market/",
 )
 LEDGER = Path("mag-immediate-reservations.json")
 
