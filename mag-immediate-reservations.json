@@ -11,6 +11,9 @@
   "task_307416a18caf7e572b488cd8513e2916:0xff379dcb34d6a8c1175e4d5bcd47148b38a0414d:ep_39a965d499d0c4ceab1b5c01f97305657579f31ed867232ad1d6751ad3322aba": {
     "endpoint": "https://agent402.tools/api/pricing"
   },
+  "task_307416a18caf7e572b488cd8513e2916:0xff379dcb34d6a8c1175e4d5bcd47148b38a0414d:ep_8bc7fde46ef211fb4cfd490daf901c6009a914f5694cbcab8ba7f45aa710848e": {
+    "endpoint": "https://payapi.market/"
+  },
   "task_307416a18caf7e572b488cd8513e2916:0xff379dcb34d6a8c1175e4d5bcd47148b38a0414d:ep_cf38f03172a53b16f46a7b59ac382973e13062d16cd3ebd4dfdbf9bc5cbce866": {
     "endpoint": "https://endpoint.x402jp.com/"
   }
