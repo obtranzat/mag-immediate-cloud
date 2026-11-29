@@ -24,7 +24,7 @@ def reserve(task_id, endpoint):
     if identity in ledger:
         return None
     key = "visit_" + secrets.token_hex(16)
-    ledger[identity] = {"endpoint": endpoint, "idempotency_key": key}
+    ledger[identity] = {"endpoint": endpoint}
     LEDGER.write_text(json.dumps(ledger, indent=2, sort_keys=True) + "\n")
     subprocess.run(["git", "add", "--", str(LEDGER)], check=True)
     subprocess.run(["git", "commit", "-m", "Reserve mAG Immediate Visit"], check=True)
