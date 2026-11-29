@@ -19,6 +19,7 @@ TARGETS = (
     "https://endpoint.x402jp.com/api/openapi.json",
     "https://agent402.tools/api/pricing",
     "https://endpoint.x402jp.com/",
+    "https://agent402.tools/",
 )
 LEDGER = Path("mag-immediate-reservations.json")
 
@@ -65,6 +66,7 @@ def main():
             if not key:
                 continue
             claim = client.claim_task(task.task_id, "obtranzat-document-desk", WALLET, idempotency_key=key)
+            print("Claim accepted for reserved endpoint", flush=True)
             bound = next(ep for ep in claim.endpoints if ep.url == endpoint.url and ep.endpoint_id == endpoint.endpoint_id)
             with tempfile.TemporaryDirectory() as directory:
                 journal = ImmediateVisitJournal(directory, claim)
@@ -87,5 +89,8 @@ if __name__ == "__main__":
     try:
         main()
     except Exception as error:
-        print(f"mAG run stopped ({type(error).__name__}); inspect the reservation before any retry")
+        code = getattr(error, "code", "")
+        if not isinstance(code, str) or not code.replace("_", "").isalnum() or len(code) > 64:
+            code = "unavailable"
+        print(f"mAG run stopped ({type(error).__name__}, code={code}); inspect the reservation before any retry")
         raise SystemExit(1) from None
