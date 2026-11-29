@@ -2,6 +2,9 @@
   "task_307416a18caf7e572b488cd8513e2916:0xff379dcb34d6a8c1175e4d5bcd47148b38a0414d": {
     "endpoint": "https://endpoint.x402jp.com/api/stats"
   },
+  "task_307416a18caf7e572b488cd8513e2916:0xff379dcb34d6a8c1175e4d5bcd47148b38a0414d:ep_247894800978d4b75901aad8b5422dd98e3d79d64482bcbcb065318856e145d4": {
+    "endpoint": "https://agent402.tools/"
+  },
   "task_307416a18caf7e572b488cd8513e2916:0xff379dcb34d6a8c1175e4d5bcd47148b38a0414d:ep_2fd5c4b32a2832aee00effdba4a2be62dc0e6612299cf480431a1565b042b30a": {
     "endpoint": "https://endpoint.x402jp.com/api/openapi.json"
   },
