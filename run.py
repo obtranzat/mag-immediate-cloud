@@ -20,11 +20,12 @@ LEDGER = Path("mag-immediate-reservations.json")
 
 def reserve(task_id, endpoint):
     ledger = json.loads(LEDGER.read_text()) if LEDGER.exists() else {}
-    identity = f"{task_id}:{WALLET}"
-    if identity in ledger:
+    legacy = f"{task_id}:{WALLET}"
+    identity = f"{legacy}:{endpoint.endpoint_id}"
+    if identity in ledger or ledger.get(legacy, {}).get("endpoint") == endpoint.url:
         return None
     key = "visit_" + secrets.token_hex(16)
-    ledger[identity] = {"endpoint": endpoint}
+    ledger[identity] = {"endpoint": endpoint.url}
     LEDGER.write_text(json.dumps(ledger, indent=2, sort_keys=True) + "\n")
     subprocess.run(["git", "add", "--", str(LEDGER)], check=True)
     subprocess.run(["git", "commit", "-m", "Reserve mAG Immediate Visit"], check=True)
@@ -45,19 +46,21 @@ def main():
             item = task.model_dump(mode="json")
             reward = item.get("reward", {})
             if (item.get("status") != "OPEN" or not item.get("capacity_available", 0)
+                or item.get("repeat_policy") != "once_per_endpoint"
                 or reward.get("network") != "eip155:8453"
                 or reward.get("asset_address", "").lower() != USDC
                 or reward.get("base_amount_atomic") != "7500"
                 or reward.get("maximum_amount_atomic") != "15000"):
                 continue
-            endpoint = next((ep for ep in task.endpoints if ep.url in TARGETS), None)
-            if endpoint is None:
-                continue
-            key = reserve(task.task_id, endpoint.url)
+            for endpoint in task.endpoints:
+                if endpoint.url in TARGETS and (key := reserve(task.task_id, endpoint)):
+                    break
+            else:
+                key = None
             if not key:
                 continue
             claim = client.claim_task(task.task_id, "obtranzat-document-desk", WALLET, idempotency_key=key)
-            bound = next(ep for ep in claim.endpoints if ep.url == endpoint.url)
+            bound = next(ep for ep in claim.endpoints if ep.url == endpoint.url and ep.endpoint_id == endpoint.endpoint_id)
             with tempfile.TemporaryDirectory() as directory:
                 journal = ImmediateVisitJournal(directory, claim)
                 report = ImmediateVisitExecutor(journal=journal).execute(claim, bound.endpoint_id)
